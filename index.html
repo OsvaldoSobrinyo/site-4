@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRVS EOOD | Global Agricultural Wholesale & AgTech Solutions</title>
+    <meta name="description" content="Leading farm product raw material merchant wholesalers based in Sofia, Bulgaria. Specializing in grain, field beans, and digital supply chain solutions.">
+    <style>
+        /* DESIGN SYSTEM: AGTECH & ENTERPRISE WHOLESALE */
+        :root {
+            --primary: #2d6a4f;      /* Deep Forest Green */
+            --primary-light: #40916c;
+            --accent: #d4a373;       /* Harvest Wheat Gold */
+            --bg-light: #f8f9fa;     /* Clean Off-White */
+            --bg-dark: #1b4332;      /* Very Dark Green */
+            --text-main: #212529;    /* Dark Charcoal */
+            --text-muted: #6c757d;   /* Slate Gray */
+            --white: #ffffff;
+            --border-color: #dee2e6;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 1. NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* 2. HERO SECTION */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.9) 0%, rgba(45, 106, 79, 0.9) 100%);
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        /* Abstract Topographic/Field Texture */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                repeating-radial-gradient(circle at 0 0, transparent 0, rgba(212, 163, 115, 0.05) 10px, transparent 20px),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 50px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 163, 115, 0.2);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border: 1px solid var(--accent);
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: #e9ecef;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 16px 40px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        /* 3. ABOUT SECTION */
+        .section {
+            padding: 100px 10%;
+        }
+
+        .bg-white {
+            background-color: var(--white);
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .about-highlight {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        /* 4. WHOLESALE SERVICES SECTION */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 5. AGTECH APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) */
+        .app-promo {
+            background: var(--bg-dark);
+            color: var(--white);
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .app-content h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .app-content p {
+            font-size: 1.15rem;
+            color: #d8f3dc;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .app-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .app-features li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: var(--white);
+        }
+
+        .app-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .app-badge {
+            display: inline-block;
+            padding: 15px 35px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .app-badge:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+        }
+
+        .app-visual {
+            background: linear-gradient(135deg, rgba(212, 163, 115, 0.1) 0%, rgba(45, 106, 79, 0.2) 100%);
+            height: 100%;
+            min-height: 400px;
+            border-radius: 20px;
+            border: 1px dashed rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 6. CONTACT & CORPORATE INFO (MATCHES D&B EXACTLY) */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .corp-details {
+            background: var(--bg-light);
+            padding: 50px;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .corp-details h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .detail-row {
+            margin-bottom: 25px;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-light);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        /* 7. FOOTER & LEGAL */
+        footer {
+            background: #15221c;
+            color: #adb5bd;
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            color: #adb5bd;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .about-grid, .app-promo, .contact-container { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5rem; }
+            .app-promo { padding: 80px 5%; }
+            .app-visual { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HRVS <span>EOOD</span></div>
+        <div class="nav-links">
+            <a href="#about">Corporate</a>
+            <a href="#wholesale">Wholesale Operations</a>
+            <a href="#agtech">AgTech App</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <div class="badge">Farm Product Merchant Wholesalers</div>
+            <h1>Cultivating Global Supply Chains.</h1>
+            <p>Premium sourcing and wholesale distribution of raw agricultural materials, grain, and field beans for international markets, powered by digital innovation.</p>
+            <a href="#wholesale" class="btn-primary">Explore Our Commodities</a>
+        </div>
+    </header>
+
+    <section id="about" class="section bg-white">
+        <div class="section-header">
+            <h2>Corporate Overview</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p><strong>HRVS EOOD</strong> is a leading Bulgarian enterprise operating within the Wholesale Trade sector. Strategically located in the heart of Sofia's Vazrazhdane district, we serve as a pivotal node in the European agricultural supply chain.</p>
+                <p>Under the leadership of our Key Principal, Mario Iriarte, HRVS EOOD specializes in the procurement, quality assurance, and wholesale distribution of farm product raw materials, with a primary focus on high-grade grain and field beans. We bridge the gap between local farming cooperatives and large-scale international food manufacturers.</p>
+            </div>
+            <div class="about-highlight">
+                <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--primary); margin-bottom: 15px;">Nondurable Goods Merchants</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Beyond raw farm products, our logistics network handles the efficient distribution of merchant wholesalers' nondurable goods. We ensure compliance with strict agricultural standards and guarantee timely delivery through our modern fleet and warehousing facilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="wholesale" class="section">
+        <div class="section-header">
+            <h2>Trade Capabilities</h2>
+            <div class="line"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🌾</span>
+                <h3>Grain & Field Beans</h3>
+                <p>Sourcing and wholesale trade of premium agricultural commodities. We partner with verified agronomic producers to ensure the highest yield quality for our B2B clients.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🚢</span>
+                <h3>Wholesale Logistics</h3>
+                <p>End-to-end supply chain management for farm product raw materials. From silo storage optimization to international freight forwarding and customs clearance.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">📊</span>
+                <h3>Commodity Trading</h3>
+                <p>Strategic merchant wholesale services. We provide competitive pricing models, market trend analysis, and secure long-term procurement contracts for nondurable goods.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="agtech" class="app-promo">
+        <div class="app-content">
+            <h2>HRVS AgriTrack App</h2>
+            <p>To streamline the wholesale process for our suppliers and B2B buyers, <strong>HRVS EOOD develops and maintains a proprietary B2B mobile application published on the Google Play Store.</strong></p>
+            <p>Our mobile ecosystem modernizes the agricultural supply chain. Farmers, logistics partners, and corporate buyers use our app to manage contracts, track shipments, and verify grain quality in real-time.</p>
+            
+            <ul class="app-features">
+                <li>Real-time market pricing for grain and field beans.</li>
+                <li>Digital procurement and wholesale contract management.</li>
+                <li>GPS tracking of raw material freight shipments.</li>
+                <li>Direct secure communication with HRVS trading agents.</li>
+            </ul>
+            
+            <a href="#contact" class="app-badge">Developer & Support Portal</a>
+        </div>
+        <div class="app-visual">
+            <p style="color: rgba(255,255,255,0.5); font-family: monospace; letter-spacing: 2px;">// HRVS MOBILE ECOSYSTEM</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-white">
+        <div class="section-header">
+            <h2>Contact & Verification</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="contact-container">
+            <div class="corp-details">
+                <h3>Entity Registration</h3>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Legal Entity Name</div>
+                    <div class="detail-value"><strong>HRVS EOOD</strong></div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Key Principal</div>
+                    <div class="detail-value">MARIO IRIARTE</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Industry Sector</div>
+                    <div class="detail-value">Farm Product Raw Material Merchant Wholesalers<br>Grain and field beans</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Registered Headquarters</div>
+                    <div class="detail-value" style="line-height: 1.5;">
+                        24 Ul. Dzh. Vashington str.<br>
+                        R-N VAZRAZHDANE DISTR., FLOOR 3, OFIS 6<br>
+                        Sofia, Stolichna, 1202<br>
+                        Bulgaria
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Official Email</div>
+                    <div class="detail-value" style="color: var(--primary); font-weight: 700;">info@hrvs.live</div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Full Name / Company" required>
+                    <input type="email" placeholder="Corporate Email" required>
+                    <input type="text" placeholder="Inquiry Type (e.g., Wholesale, App Support)">
+                    <textarea placeholder="How can our trade or technical team assist you?" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Send Secure Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: var(--white); margin-bottom: 20px;">HRVS <span style="color: var(--accent);">EOOD</span></div>
+                <p>Modernizing the global trade of farm product raw materials through digital innovation and secure supply chains.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>AgTech App Support</h4>
+                <ul>
+                    <li><a href="#">Google Play Developer Profile</a></li>
+                    <li><a href="#">Report a Mobile App Bug</a></li>
+                    <li><a href="#"><strong>Request Account & Data Deletion</strong></a></li>
+                    <li><a href="#">App User Permissions Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Terms of Service (B2B)</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Wholesale Trade Regulations</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HRVS EOOD. Registered in the Republic of Bulgaria. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
